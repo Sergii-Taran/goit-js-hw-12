@@ -59,7 +59,6 @@ async function onFormSubmit(event) {
       position: 'topRight',
     });
 
-    // === КРОК 3 — Перевірка кінця колекції ===
     const loadedImages = currentPage * 15;
 
     if (loadedImages >= data.totalHits) {
@@ -95,7 +94,6 @@ async function onLoadMore() {
 
     createGallery(data.hits);
 
-    // === КРОК 3 — Перевірка кінця колекції ===
     const loadedImages = currentPage * 15;
 
     if (loadedImages >= data.totalHits) {
@@ -106,6 +104,17 @@ async function onLoadMore() {
       });
     } else {
       showLoadMoreButton();
+    }
+
+    const galleryItem = document.querySelector('.gallery-item');
+
+    if (galleryItem) {
+      const cardHeight = galleryItem.getBoundingClientRect().height;
+
+      window.scrollBy({
+        top: cardHeight * 2,
+        behavior: 'smooth',
+      });
     }
   } catch (error) {
     iziToast.error({
