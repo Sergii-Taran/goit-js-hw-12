@@ -1,4 +1,4 @@
-import { getImagesByQuery } from './js/pixabay-api';
+import { getImagesByQuery } from './src/js/pixabay-api';
 import {
   createGallery,
   clearGallery,
@@ -6,7 +6,7 @@ import {
   hideLoader,
   showLoadMoreButton,
   hideLoadMoreButton,
-} from './js/render-functions';
+} from './src/js/render-functions';
 
 import iziToast from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
