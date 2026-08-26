@@ -99,6 +99,9 @@ async function onLoadMore() {
       });
     }
   } catch (error) {
+    currentPage--;
+    showLoadMoreButton();
+
     iziToast.error({
       message: 'Error fetching more images.',
       position: 'topRight',
