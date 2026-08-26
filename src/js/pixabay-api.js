@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const BASE_URL = 'https://pixabay.com/api/';
-const API_KEY = '47040317-0d9018ce78b59a4267667365b';
+const API_KEY = import.meta.env.VITE_PIXABAY_API_KEY;
 
 export async function getImagesByQuery(query, page = 1) {
   const params = {
