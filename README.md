@@ -10,7 +10,7 @@ additional images, and open full-size previews in a lightbox.
 
 [View Live Demo](https://serhii-taran-dev.github.io/image-search-app/)
 
-## Preview
+## Project Preview
 
 ![Image Search search results](./assets/image-search-1.png)
 ![Image Search image preview](./assets/image-search-2.png)
