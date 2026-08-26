@@ -1,4 +1,5 @@
-import { getImagesByQuery } from './src/js/pixabay-api';
+import { getImagesByQuery, IMAGES_PER_PAGE } from './src/js/pixabay-api';
+
 import {
   createGallery,
   clearGallery,
@@ -29,6 +30,7 @@ async function onFormSubmit(event) {
       message: 'Please enter a search term!',
       position: 'topRight',
     });
+
     return;
   }
 
@@ -43,12 +45,12 @@ async function onFormSubmit(event) {
     const data = await getImagesByQuery(currentQuery, currentPage);
 
     if (data.hits.length === 0) {
-      hideLoader();
       iziToast.info({
         message:
           'Sorry, there are no images matching your search query. Please try again.',
         position: 'topRight',
       });
+
       return;
     }
 
@@ -59,17 +61,7 @@ async function onFormSubmit(event) {
       position: 'topRight',
     });
 
-    const loadedImages = currentPage * 15;
-
-    if (loadedImages >= data.totalHits) {
-      hideLoadMoreButton();
-      iziToast.info({
-        message: "We're sorry, but you've reached the end of search results.",
-        position: 'topRight',
-      });
-    } else {
-      showLoadMoreButton();
-    }
+    updateLoadMoreButton(data.totalHits);
   } catch (error) {
     iziToast.error({
       message: 'Error fetching images. Please try again later.',
@@ -94,17 +86,7 @@ async function onLoadMore() {
 
     createGallery(data.hits);
 
-    const loadedImages = currentPage * 15;
-
-    if (loadedImages >= data.totalHits) {
-      hideLoadMoreButton();
-      iziToast.info({
-        message: "We're sorry, but you've reached the end of search results.",
-        position: 'topRight',
-      });
-    } else {
-      showLoadMoreButton();
-    }
+    updateLoadMoreButton(data.totalHits);
 
     const galleryItem = document.querySelector('.gallery-item');
 
@@ -124,4 +106,21 @@ async function onLoadMore() {
   } finally {
     hideLoader();
   }
+}
+
+function updateLoadMoreButton(totalHits) {
+  const loadedImages = currentPage * IMAGES_PER_PAGE;
+
+  if (loadedImages >= totalHits) {
+    hideLoadMoreButton();
+
+    iziToast.info({
+      message: "We're sorry, but you've reached the end of search results.",
+      position: 'topRight',
+    });
+
+    return;
+  }
+
+  showLoadMoreButton();
 }
