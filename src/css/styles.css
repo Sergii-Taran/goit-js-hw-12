@@ -66,6 +66,8 @@ body {
 
 .form button,
 .load-more {
+  box-sizing: border-box;
+  height: 48px;
   padding: 0 22px;
   border: none;
   border-radius: 8px;
@@ -79,12 +81,6 @@ body {
     transform 0.2s ease,
     box-shadow 0.2s ease;
 }
-
-.form button {
-  box-sizing: border-box;
-  height: 48px;
-}
-
 .form button:hover,
 .load-more:hover {
   background-color: #4338ca;

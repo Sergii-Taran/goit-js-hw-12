@@ -14,7 +14,7 @@ additional images, and open full-size previews in a lightbox.
 
 ![Image Search search results](./assets/image-search-1.png)
 ![Image Search image preview](./assets/image-search-2.png)
-
+    
 ## Features
 
 - Search images using the Pixabay API
